@@ -44,7 +44,7 @@ jobs:
   # systems (one Linux, one darwin).
   devshell-eval:
     name: devShell eval (${{ matrix.system }})
-    timeout-minutes: 20
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -52,7 +52,7 @@ jobs:
           - system: x86_64-linux
             runner: ubuntu-latest
           - system: aarch64-darwin
-            runner: macos-15
+            runner: macos-latest
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -63,7 +63,7 @@ jobs:
   # descends into the runner's nested kernel derivation.
   microvm-eval:
     name: microVM eval (${{ matrix.system }})
-    timeout-minutes: 20
+    timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
@@ -73,7 +73,7 @@ jobs:
           - system: aarch64-linux
             runner: ubuntu-latest
           - system: aarch64-darwin
-            runner: macos-15
+            runner: macos-latest
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
